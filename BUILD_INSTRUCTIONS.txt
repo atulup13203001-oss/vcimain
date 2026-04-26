@@ -1,0 +1,256 @@
+================================================================================
+VIMAL COACHING INSTITUTE - FLUTTER APP
+Build Instructions for Android APK
+================================================================================
+
+QUICK BUILD STEPS:
+================================================================================
+
+1. Extract the project:
+   tar -xzf vimal_flutter_app.tar.gz
+   cd vimal_flutter_app
+
+2. Install dependencies:
+   flutter pub get
+
+3. Configure Firebase:
+   - Go to https://console.firebase.google.com
+   - Create project: "vimal-coaching-institute"
+   - Add Android app
+   - Download google-services.json
+   - Place in: android/app/google-services.json
+   - Update lib/config/firebase_config.dart with your credentials
+
+4. Build APK:
+   flutter build apk --release
+
+5. APK Location:
+   build/app/outputs/flutter-apk/app-release.apk
+
+================================================================================
+DETAILED SETUP
+================================================================================
+
+PREREQUISITES:
+- Flutter SDK 3.0+ (https://flutter.dev/docs/get-started/install)
+- Android SDK (API 21+)
+- Java JDK 8+
+- Git
+
+FIREBASE SETUP:
+1. Create Firebase project at https://console.firebase.google.com
+2. Add Android app to project
+   - Package name: com.vimal.coaching.institute
+3. Download google-services.json
+4. Place in android/app/ directory
+5. Update Firebase config in lib/config/firebase_config.dart
+
+RAZORPAY SETUP (Optional):
+1. Get API keys from https://dashboard.razorpay.com
+2. Login as admin in app
+3. Go to Payment Settings
+4. Enter Razorpay credentials
+5. Save settings
+
+GOOGLE DRIVE SETUP:
+- Upload images/PDFs to Google Drive
+- Share with "Anyone with the link"
+- Copy file ID from URL
+- Use in app
+
+================================================================================
+BUILD COMMANDS
+================================================================================
+
+Debug Build:
+flutter build apk --debug
+
+Release Build (Recommended):
+flutter build apk --release
+
+Optimized Release Build (Split by architecture):
+flutter build apk --release --split-per-abi
+
+Build for specific architecture:
+flutter build apk --release --target-platform android-arm64
+
+Clean and rebuild:
+flutter clean
+flutter pub get
+flutter build apk --release
+
+================================================================================
+APP FEATURES
+================================================================================
+
+STUDENT FEATURES:
+✓ Sign Up / Login
+✓ Home screen with sliding banner
+✓ Browse courses with 16:9 thumbnails
+✓ Enroll in courses (Free & Paid)
+✓ Watch YouTube videos in-app
+✓ View PDF attachments in-app
+✓ Browse and purchase e-books
+✓ Download purchased e-books
+✓ Course validity tracking
+✓ Logout
+
+ADMIN FEATURES:
+✓ Sign Up / Login (Secret Key: 8126058352)
+✓ Dashboard with analytics
+✓ Add/Edit/Delete courses
+✓ Add/Edit/Delete e-books
+✓ Payment settings configuration
+✓ Revenue analytics
+✓ Detailed statistics
+✓ Logout
+
+PAYMENT INTEGRATION:
+✓ Razorpay payment gateway
+✓ UPI payment support
+✓ Secure payment processing
+
+MEDIA INTEGRATION:
+✓ Google Drive image support
+✓ Google Drive PDF support
+✓ YouTube video support
+✓ Image caching
+
+================================================================================
+ADMIN CREDENTIALS
+================================================================================
+
+Admin Secret Key: 8126058352
+
+Test Admin Account:
+Email: admin@vimal.com
+Password: Admin@123
+
+Test Student Account:
+Email: student@vimal.com
+Password: Student@123
+
+================================================================================
+TROUBLESHOOTING
+================================================================================
+
+Issue: "Flutter command not found"
+Solution: Add Flutter to PATH
+export PATH="$PATH:/path/to/flutter/bin"
+
+Issue: "google-services.json not found"
+Solution: 
+- Ensure google-services.json is in android/app/
+- Run: flutter clean
+- Rebuild: flutter build apk --release
+
+Issue: "Build fails with gradle error"
+Solution:
+flutter clean
+flutter pub get
+flutter build apk --release
+
+Issue: "YouTube videos not playing"
+Solution:
+- Verify video URL is correct
+- Check internet connectivity
+- Ensure youtube_player_flutter is installed
+
+Issue: "PDF not loading"
+Solution:
+- Verify Google Drive link is shared publicly
+- Check file ID in URL
+- Ensure WebView is enabled in AndroidManifest.xml
+
+================================================================================
+FILE STRUCTURE
+================================================================================
+
+vimal_flutter_app/
+├── lib/
+│   ├── main.dart                    # App entry point
+│   ├── config/firebase_config.dart  # Firebase configuration
+│   ├── models/                      # Data models
+│   ├── routes/app_routes.dart       # Route definitions
+│   ├── screens/                     # UI screens
+│   │   ├── auth/                    # Authentication screens
+│   │   ├── student/                 # Student screens
+│   │   └── admin/                   # Admin screens
+│   ├── services/                    # Firebase & Payment services
+│   └── theme/app_theme.dart         # App theming
+├── android/
+│   ├── app/
+│   │   ├── build.gradle
+│   │   ├── src/main/AndroidManifest.xml
+│   │   └── google-services.json     # ADD THIS FILE
+│   └── build.gradle
+├── pubspec.yaml                     # Dependencies
+├── README.md                        # Project documentation
+└── SETUP_GUIDE.md                   # Detailed setup guide
+
+================================================================================
+DEPENDENCIES
+================================================================================
+
+Key packages included:
+- firebase_core: Firebase initialization
+- firebase_auth: User authentication
+- cloud_firestore: Database
+- firebase_storage: File storage
+- youtube_player_flutter: YouTube video player
+- pdfx: PDF viewer
+- razorpay_flutter: Payment gateway
+- get: State management & navigation
+- cached_network_image: Image caching
+- carousel_slider: Banner carousel
+- fl_chart: Analytics charts
+- webview_flutter: Web content viewer
+
+================================================================================
+SECURITY NOTES
+================================================================================
+
+Before Production Deployment:
+1. Change admin secret key (currently: 8126058352)
+2. Configure Firebase security rules
+3. Use environment variables for sensitive data
+4. Enable HTTPS for all API calls
+5. Implement proper authentication tokens
+6. Secure Razorpay API keys
+7. Test payment flow thoroughly
+8. Test on multiple devices
+
+================================================================================
+PERFORMANCE OPTIMIZATION
+================================================================================
+
+The app includes:
+- Image caching with cached_network_image
+- Lazy loading of lists
+- Shimmer loading effects
+- Efficient state management
+- Minified code in release builds
+- ProGuard rules for Android
+- Optimized Firebase queries
+
+================================================================================
+SUPPORT & DOCUMENTATION
+================================================================================
+
+Flutter Documentation: https://flutter.dev/docs
+Firebase Documentation: https://firebase.google.com/docs
+Razorpay Documentation: https://razorpay.com/docs
+YouTube Player Package: https://pub.dev/packages/youtube_player_flutter
+
+================================================================================
+VERSION INFORMATION
+================================================================================
+
+App Name: Vimal Coaching Institute
+Version: 1.0.0
+Built with: Flutter 3.0+
+Last Updated: April 26, 2026
+
+================================================================================
+END OF BUILD INSTRUCTIONS
+================================================================================
